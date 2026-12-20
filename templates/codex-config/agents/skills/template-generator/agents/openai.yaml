@@ -1,0 +1,7 @@
+interface:
+  display_name: "AGENTS.md Generator"
+  short_description: "Scans a codebase and generates a concise, under-150-line AGENTS.md file."
+  default_prompt: "Analyze this repository's tech stack and generate a production-ready AGENTS.md under 150 lines."
+
+policy:
+  allow_implicit_invocation: true
