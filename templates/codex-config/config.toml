@@ -1,0 +1,15 @@
+# .codex/config.toml - Production Sandbox & Verification Config
+
+[agent]
+# Commands Codex runs to verify work before finishing
+verify_commands = ["pytest -q", "ruff check ."]
+
+# Restrict agent access to source and test directories only
+include_patterns = ["src/**", "app/**", "tests/**", "AGENTS.md"]
+
+# Strictly block reading secrets or local environment files
+exclude_patterns = [".env*", "credentials/**", "*.pem", "*.key", ".git/**"]
+
+[sandbox]
+sandbox_mode = "workspace-write"
+approval_policy = "untrusted"
