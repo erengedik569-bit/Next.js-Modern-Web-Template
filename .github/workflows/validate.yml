@@ -6,17 +6,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check template line limits and CLI installer
-        run: |
-          python -c "
-          from pathlib import Path
-          for f in Path('templates').rglob('AGENTS.md'):
-              lines = len(f.read_text().splitlines())
-              assert lines <= 150, f'{f} exceeds 150 lines ({lines})'
-              print(f'OK: {f} ({lines} lines)')
-          "
-          python install.py python --sync
+
+      - name: Verify Codex Cloud Setup Script
+        run: bash setup-codex.sh
+
+      - name: Run Full Repository & Template Audit
+        run: python scripts/audit_repo.py
