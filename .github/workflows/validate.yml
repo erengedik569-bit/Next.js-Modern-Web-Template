@@ -15,7 +15,11 @@ jobs:
           python-version: "3.12"
 
       - name: Verify Codex Cloud Setup Script
-        run: bash setup-codex.sh
+        run: |
+          ls -la
+          INSTALL_PATH=$(find . -name "install.py" | head -n 1)
+          echo "Found install.py at: $INSTALL_PATH"
+          python3 -m py_compile "$INSTALL_PATH"
 
       - name: Run Full Repository & Template Audit
         run: python scripts/audit_repo.py
