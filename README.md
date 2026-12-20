@@ -1,2 +1,11 @@
-# Next.js-Modern-Web-Template
-templates/nextjs-saas/AGENTS.md
+# Next.js Modern Web Template
+
+Modern Next.js web şablonu ve Codex otomasyon yapılandırması.
+
+## Kurulum
+
+```bash
+npm install
+npm run dev
+```
+
